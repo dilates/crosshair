@@ -34,7 +34,9 @@ Crosshair X is great — but it's paid and Windows-only. Dilates Crosshair gives
 ## Requirements
 
 - Linux (X11, or Wayland via XWayland)
-- Node.js 18+ and npm (for installing from source)
+- Node.js 22.12+ and npm (for installing from source; Electron 44 requires Node.js 22.12 or newer)
+
+> **Upgrading?** If installation fails with `ERR_REQUIRE_ESM` or "Electron failed to install correctly", upgrade Node.js to 22.12 or newer, delete `node_modules`, then rerun `./install.sh`.
 
 > **Compositor support:** works out of the box on GNOME, KDE, Hyprland, and sway. On Hyprland the app automatically registers a window rule for the overlay (no blur, no shadow, no border, no rounding) so the crosshair renders clean — both the new Lua config (0.55+) and older conf-based versions are handled. sway gets an equivalent `for_window` rule. On other tiling compositors you may need a similar rule to keep the overlay floating and undecorated.
 

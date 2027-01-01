@@ -41,11 +41,12 @@ echo "${BOLD}  ┼  ${APP_NAME} installer${RESET}"
 echo
 
 # --- Check dependencies -----------------------------------------------------
-command -v node >/dev/null 2>&1 || fail "Node.js is required (v18+). Install it from your package manager, e.g. 'sudo pacman -S nodejs npm' or 'sudo apt install nodejs npm'."
+NODE_MIN="22.12.0"
+command -v node >/dev/null 2>&1 || fail "Node.js ${NODE_MIN}+ is required. Install it from your package manager or from https://nodejs.org."
 
-NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 18 ] || fail "Node.js 18+ required (found v$(node -v | tr -d v))."
-ok "Node.js $(node -v)"
+NODE_VERSION="$(node -p 'process.versions.node')"
+node -e 'const cur = process.versions.node.split(".").map(Number); const min = process.argv[1].split(".").map(Number); const ok = cur[0] > min[0] || (cur[0] === min[0] && (cur[1] > min[1] || (cur[1] === min[1] && cur[2] >= min[2]))); process.exit(ok ? 0 : 1)' "$NODE_MIN" || fail "Node.js ${NODE_MIN}+ is required (found v${NODE_VERSION}). Electron 44 needs a newer Node.js — upgrade Node.js and rerun ./install.sh."
+ok "Node.js v${NODE_VERSION}"
 
 # --- Install npm dependencies -----------------------------------------------
 cd "$SCRIPT_DIR"
